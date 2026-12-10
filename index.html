@@ -426,13 +426,15 @@
   /* SEARCH & FILTERS */
   .controls {
     background: var(--dark-2);
-    border-bottom: 1px solid rgba(184,152,74,0.15);
-    padding: 1.5rem 0.5rem;
+    border-bottom: 0;
+    padding: 1.5rem 0.5rem 0.6rem;
     position: sticky;
     top: var(--header-h, 64px);
     z-index: 90;
     box-shadow: 0 -2px 0 0 var(--dark-2);
   }
+  /* The empty filter panel is a zero-height flex row whose row gap leaves dead space under the search bar; hide it unless a filter is open */
+  .controls-inner > .filter-panel:not(:has(.open)) { display: none; }
 
   .controls-inner {
     max-width: 1146px;
@@ -563,7 +565,7 @@
 
   /* RESULTS INFO */
   .results-bar {
-    padding: 1rem 2rem;
+    padding: 0.4rem 2rem;
     font-size: 13px;
     color: var(--muted);
     border-bottom: 1px solid rgba(184,152,74,0.08);
@@ -578,7 +580,7 @@
     background: var(--dark-2);
   }
   @media (max-width: 640px) {
-    .results-bar { padding: 0.55rem 1rem; }
+    .results-bar { padding: 0.35rem 1rem; }
   }
 
   #result-count { color: var(--gold-light); }
@@ -859,7 +861,7 @@
     .site-title span { font-size: 0.85rem; }
     .header-count { font-size: 14px; }
     .header-curator { font-size: 14px; }
-    .controls { padding: 1rem; top: var(--header-h, 67px); }
+    .controls { padding: 1rem 1rem 0.5rem; top: var(--header-h, 67px); }
     .controls-inner { gap: 0.5rem 0.4rem; }
     .search-wrap { flex: 1 1 100%; max-width: none; min-width: 0; }
     .filters-label { flex: 1 1 100%; font-size: 11px; letter-spacing: 0.1em; margin-top: 0.1rem; }
@@ -13527,8 +13529,11 @@ initSky('sy-', 'Australia/Sydney',    -33.8688,   151.2093); // Sydney / Melbour
     const controlsH = controlsEl ? Math.ceil(controlsEl.getBoundingClientRect().height) : 0;
     // The results bar ("Showing N makers" + Sort) is sticky too, pinned just below the controls bar.
     const resultsEl = document.querySelector('.results-bar');
-    document.documentElement.style.setProperty('--controls-bottom', (h + controlsH) + 'px');
-    if (resultsEl) resultsEl.style.top = (h + controlsH) + 'px';
+    // Use the controls bar's exact (fractional) height and overlap it by 1px (it sits above the results bar),
+    // so no sub-pixel gap lets the scrolling listings show through between the two.
+    const controlsExact = controlsEl ? controlsEl.getBoundingClientRect().height : 0;
+    document.documentElement.style.setProperty('--controls-bottom', (h + controlsExact - 1) + 'px');
+    if (resultsEl) resultsEl.style.top = (h + controlsExact - 1) + 'px';
     const resultsH = resultsEl ? Math.ceil(resultsEl.getBoundingClientRect().height) : 0;
     document.documentElement.style.setProperty('--sticky-total-h', (h + controlsH + resultsH + 16) + 'px');
   };
