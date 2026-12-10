@@ -1363,6 +1363,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://independentwatchmaking.com/makers/is-icasa/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://independentwatchmaking.com/makers/itay-noy/</loc>
     <lastmod>2026-07-24</lastmod>
     <changefreq>monthly</changefreq>
@@ -2673,6 +2679,12 @@
   <url>
     <loc>https://independentwatchmaking.com/makers/sylvain-pinaud/</loc>
     <lastmod>2026-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://independentwatchmaking.com/makers/takahiko-aigaki/</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
