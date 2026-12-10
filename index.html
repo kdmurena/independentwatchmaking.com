@@ -207,6 +207,11 @@
     border-bottom: 1px solid rgba(184,152,74,0.15);
     position: relative;
   }
+  /* On wide screens the hero description sits ~10px above the bottom of the side cards, so trim the
+     hero's bottom padding to make the gap above the search bar match the gap below it. */
+  @media (min-width: 1181px) {
+    .hero { padding-bottom: 0.375rem; }
+  }
 
   .hero-inner {
     position: relative;
@@ -565,6 +570,15 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    /* Stay pinned under the header and search/filter bar while scrolling, so the
+       result count and sort option are always visible. Top offset is set by script. */
+    position: sticky;
+    top: var(--controls-bottom, 130px);
+    z-index: 80;
+    background: var(--dark-2);
+  }
+  @media (max-width: 640px) {
+    .results-bar { padding: 0.55rem 1rem; }
   }
 
   #result-count { color: var(--gold-light); }
@@ -13511,12 +13525,18 @@ initSky('sy-', 'Australia/Sydney',    -33.8688,   151.2093); // Sydney / Melbour
     // wrap to several rows), so anchor jumps like the hero's * mark can offset past both
     // and land with their heading actually visible instead of tucked underneath.
     const controlsH = controlsEl ? Math.ceil(controlsEl.getBoundingClientRect().height) : 0;
-    document.documentElement.style.setProperty('--sticky-total-h', (h + controlsH + 16) + 'px');
+    // The results bar ("Showing N makers" + Sort) is sticky too, pinned just below the controls bar.
+    const resultsEl = document.querySelector('.results-bar');
+    document.documentElement.style.setProperty('--controls-bottom', (h + controlsH) + 'px');
+    if (resultsEl) resultsEl.style.top = (h + controlsH) + 'px';
+    const resultsH = resultsEl ? Math.ceil(resultsEl.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty('--sticky-total-h', (h + controlsH + resultsH + 16) + 'px');
   };
   setHeaderH();
   if (window.ResizeObserver) {
     new ResizeObserver(setHeaderH).observe(headerEl);
     if (controlsEl) new ResizeObserver(setHeaderH).observe(controlsEl);
+    const resultsObs = document.querySelector('.results-bar'); if (resultsObs) new ResizeObserver(setHeaderH).observe(resultsObs);
   }
   window.addEventListener('resize', setHeaderH);
   window.addEventListener('orientationchange', setHeaderH);
